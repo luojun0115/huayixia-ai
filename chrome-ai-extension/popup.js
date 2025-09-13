@@ -30,10 +30,10 @@ class PopupManager {
 
                 if (result.apiKey) {
                     currentModelElement.textContent = `${provider} - ${modelName}`;
-                    currentModelElement.style.color = '#38a169';
+                    currentModelElement.style.color = '#e6eae8ff';
                 } else {
                     currentModelElement.textContent = `${provider} - ${modelName}(未配置API密钥)`;
-                    currentModelElement.style.color = '#e53e3e';
+                    currentModelElement.style.color = '#ecdedeff';
                 }
             }
 
@@ -42,10 +42,10 @@ class PopupManager {
             if (apiStatusElement) {
                 if (result.apiKey) {
                     apiStatusElement.textContent = '已配置';
-                    apiStatusElement.style.color = '#38a169';
+                    apiStatusElement.style.color = '#dfece5ff';
                 } else {
                     apiStatusElement.textContent = '未配置';
-                    apiStatusElement.style.color = '#e53e3e';
+                    apiStatusElement.style.color = '#e4d7d7ff';
                 }
             }
             

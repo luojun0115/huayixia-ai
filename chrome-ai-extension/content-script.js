@@ -127,8 +127,8 @@ class AITextExplainer {
         this.tooltip = document.createElement('div');
         this.tooltip.className = 'ai-explainer-tooltip';
         this.tooltip.innerHTML = `
-            <span class="icon">🤖</span>
-            <span class="text">AI解释</span>
+            <span class="icon">✨</span>
+            <span class="text">划一下</span>
         `;
         
         // 计算位置
@@ -248,7 +248,7 @@ class AITextExplainer {
         
         this.resultModal.innerHTML = `
             <div class="header">
-                <h3>🤖 AI智能解释</h3>
+                <h3>✨划一下</h3>
                 <button class="close-btn">&times;</button>
             </div>
             <div class="content">

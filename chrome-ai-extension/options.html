@@ -7,147 +7,261 @@
     <link rel="stylesheet" href="styles/options.css">
 </head>
 <body>
+    <!-- 渐变背景 -->
+    <div class="gradient-background"></div>
+    
+    <!-- 主要容器 -->
     <div class="options-container">
+        <!-- 顶部装饰和标题 -->
         <header class="options-header">
-            <h1>🤖 AI文本解释器 - 设置</h1>
-            <p>配置您的AI模型和个性化设置</p>
+            <div class="top-decoration">
+                <div class="sparkle">✨</div>
+                <div class="title-pill">划一下</div>
+            </div>
+            
+            <div class="hero-section">
+                <h1 class="main-title">AI智能解释器</h1>
+                <p class="subtitle">配置您的AI模型和个性化设置</p>
+            </div>
         </header>
         
+        <!-- 主要内容区域 -->
         <main class="options-content">
-            <section class="config-section">
-                <h2>AI 服务商</h2>
+            <!-- AI服务商选择卡片 -->
+            <section class="config-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">🤖</span>
+                        AI 服务商
+                    </h2>
+                    <div class="card-description">选择您偏好的人工智能服务提供商</div>
+                </div>
                 
-                <div class="ai-provider-group">
-                    <div class="provider-option" data-provider="openai">
+                <div class="provider-grid">
+                    <div class="provider-card" data-provider="openai">
                         <input type="radio" id="openai" name="aiProvider" value="openai">
                         <label for="openai" class="provider-label">
+                            <div class="provider-icon">🧠</div>
                             <div class="provider-info">
                                 <span class="provider-name">OpenAI</span>
                                 <span class="provider-models">GPT-4.1, GPT-4, GPT-3.5</span>
                             </div>
+                            <div class="check-indicator"></div>
                         </label>
                     </div>
                     
-                    <div class="provider-option" data-provider="gemini">
+                    <div class="provider-card" data-provider="gemini">
                         <input type="radio" id="gemini" name="aiProvider" value="gemini">
                         <label for="gemini" class="provider-label">
+                            <div class="provider-icon">🔮</div>
                             <div class="provider-info">
                                 <span class="provider-name">谷歌 Gemini</span>
-                                <span class="provider-models">Gemini 1.5 Pro, Gemini 1.5 Flash</span>
+                                <span class="provider-models">Gemini 1.5 Pro, Flash</span>
                             </div>
+                            <div class="check-indicator"></div>
                         </label>
                     </div>
 
-                    <div class="provider-option" data-provider="claude">
+                    <div class="provider-card" data-provider="claude">
                         <input type="radio" id="claude" name="aiProvider" value="claude">
                         <label for="claude" class="provider-label">
+                            <div class="provider-icon">🎭</div>
                             <div class="provider-info">
                                 <span class="provider-name">Anthropic Claude</span>
-                                <span class="provider-models">Claude 3.5 Sonnet, Claude 3.5 Haiku</span>
+                                <span class="provider-models">Claude 3.5 Sonnet, Haiku</span>
                             </div>
+                            <div class="check-indicator"></div>
                         </label>
                     </div>
                     
-                    <div class="provider-option" data-provider="deepseek">
+                    <div class="provider-card" data-provider="deepseek">
                         <input type="radio" id="deepseek" name="aiProvider" value="deepseek">
                         <label for="deepseek" class="provider-label">
+                            <div class="provider-icon">🌊</div>
                             <div class="provider-info">
                                 <span class="provider-name">DeepSeek</span>
                                 <span class="provider-models">DeepSeek Chat</span>
                             </div>
+                            <div class="check-indicator"></div>
                         </label>
                     </div>
                     
-                    <div class="provider-option" data-provider="custom">
+                    <div class="provider-card" data-provider="custom">
                         <input type="radio" id="custom" name="aiProvider" value="custom">
                         <label for="custom" class="provider-label">
+                            <div class="provider-icon">⚙️</div>
                             <div class="provider-info">
                                 <span class="provider-name">自定义 API</span>
                                 <span class="provider-models">兼容 OpenAI</span>
                             </div>
+                            <div class="check-indicator"></div>
                         </label>
                     </div>
                 </div>
             </section>
             
-            <section class="config-section">
-                <h2>API 配置</h2>
-                
-                <div class="form-group">
-                    <label for="apiKey">API 密钥</label>
-                    <div class="input-with-icon">
-                        <input type="password" id="apiKey" class="form-control" placeholder="输入你的 API 密钥">
-                        <button type="button" class="toggle-password" id="toggleApiKey">
-                            <span class="eye-icon">👁️</span>
-                        </button>
-                    </div>
+            <!-- API配置卡片 -->
+            <section class="config-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">🔑</span>
+                        API 配置
+                    </h2>
+                    <div class="card-description">设置您的API密钥和相关参数</div>
                 </div>
                 
-                <div class="form-group" id="baseUrlGroup" style="display: none;">
-                    <label for="baseUrl">基础 URL</label>
-                    <input type="url" id="baseUrl" class="form-control" placeholder="输入你的 API 基础 URL">
-                </div>
-                
-                <div class="form-group">
-                    <label for="modelName">模型</label>
-                    <select id="modelName" class="form-control">
-                        <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
-                    </select>
-                </div>
-                
-                <div class="form-group" id="customModelGroup" style="display: none;">
-                    <label for="customModel">自定义模型（可选）</label>
-                    <input type="text" id="customModel" class="form-control" placeholder="e.g., claude-3.5-sonnet, llama-3-70b, your-custom-model">
-                    <small class="form-help">留空使用上面选择的模型。自定义模型名会覆盖下拉选择。</small>
-                </div>
-                
-                <div class="form-group">
-                    <label for="systemPrompt">系统提示词</label>
-                    <textarea id="systemPrompt" class="form-control" rows="4" placeholder="你是一个有用的AI助手，直接清晰简洁地解释文本，提供上下文、含义和相关背景信息。请直接回答，不要显示思考过程。"></textarea>
-                    <small class="form-help">自定义 AI 的回答方式和风格。</small>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group half-width">
-                        <label for="maxTokens">最大令牌数</label>
-                        <input type="number" id="maxTokens" class="form-control" value="1000" min="100" max="4000">
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="apiKey" class="form-label">
+                            <span class="label-icon">🔐</span>
+                            API 密钥
+                        </label>
+                        <div class="input-group">
+                            <input type="password" id="apiKey" class="form-input" placeholder="输入你的 API 密钥">
+                            <button type="button" class="input-action" id="toggleApiKey">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
                     </div>
                     
-                    <div class="form-group half-width">
-                        <label for="temperature">温度</label>
-                        <input type="number" id="temperature" class="form-control" value="0.7" min="0" max="2" step="0.1">
+                    <div class="form-group" id="baseUrlGroup" style="display: none;">
+                        <label for="baseUrl" class="form-label">
+                            <span class="label-icon">🌐</span>
+                            基础 URL
+                        </label>
+                        <input type="url" id="baseUrl" class="form-input" placeholder="输入你的 API 基础 URL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modelName" class="form-label">
+                            <span class="label-icon">🎯</span>
+                            模型选择
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="modelName" class="form-select">
+                                <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="customModelGroup" style="display: none;">
+                        <label for="customModel" class="form-label">
+                            <span class="label-icon">🛠️</span>
+                            自定义模型（可选）
+                        </label>
+                        <input type="text" id="customModel" class="form-input" placeholder="e.g., claude-3.5-sonnet, llama-3-70b">
+                        <small class="form-hint">留空使用上面选择的模型。自定义模型名会覆盖下拉选择。</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="systemPrompt" class="form-label">
+                            <span class="label-icon">💬</span>
+                            系统提示词
+                        </label>
+                        <textarea id="systemPrompt" class="form-textarea" rows="4" placeholder="你是一个有用的AI助手，直接清晰简洁地解释文本，提供上下文、含义和相关背景信息。请直接回答，不要显示思考过程。"></textarea>
+                        <small class="form-hint">自定义 AI 的回答方式和风格。</small>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="maxTokens" class="form-label">
+                                <span class="label-icon">📊</span>
+                                最大令牌数
+                            </label>
+                            <input type="number" id="maxTokens" class="form-input" value="1000" min="100" max="4000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="temperature" class="form-label">
+                                <span class="label-icon">🌡️</span>
+                                温度
+                            </label>
+                            <input type="number" id="temperature" class="form-input" value="0.7" min="0" max="2" step="0.1">
+                        </div>
                     </div>
                 </div>
+            </section>
+            
+            <!-- 配置状态卡片 -->
+            <section class="config-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📋</span>
+                        配置状态
+                    </h2>
+                    <div class="card-description">当前配置完成情况</div>
+                </div>
                 
-                <div class="action-buttons">
+                <div class="status-display">
+                    <div class="config-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">配置不完整</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 使用说明卡片 -->
+            <section class="config-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📖</span>
+                        使用说明
+                    </h2>
+                    <div class="card-description">快速上手指南</div>
+                </div>
+                
+                <div class="usage-guide">
+                    <div class="usage-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">选中文本</div>
+                            <div class="step-description">在任意网页上选中需要解释的文本</div>
+                        </div>
+                        <div class="step-icon">🖱️</div>
+                    </div>
+                    
+                    <div class="usage-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">点击AI图标</div>
+                            <div class="step-description">点击弹出的AI智能解释图标</div>
+                        </div>
+                        <div class="step-icon">🤖</div>
+                    </div>
+                    
+                    <div class="usage-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">查看解释</div>
+                            <div class="step-description">获得AI提供的智能文本解释</div>
+                        </div>
+                        <div class="step-icon">✨</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 操作按钮区域 -->
+            <div class="action-section">
+                <div class="primary-actions">
                     <button type="button" id="testConnection" class="btn btn-secondary">
+                        <span class="btn-icon">🔗</span>
                         测试连接
                     </button>
                     <button type="button" id="saveSettings" class="btn btn-primary">
+                        <span class="btn-icon">💾</span>
                         保存设置
                     </button>
                 </div>
-            </section>
-            
-            <section class="config-section">
-                <h2>配置状态</h2>
                 
-                <div class="config-status">
-                    <span class="status-indicator"></span>
-                    <span class="status-text">配置不完整</span>
+                <div class="secondary-actions">
+                    <button id="resetSettings" class="btn btn-danger">
+                        <span class="btn-icon">🔄</span>
+                        重置配置
+                    </button>
                 </div>
-            </section>
+            </div>
             
-
-            
-
-            
-            <section class="actions-section">
-                <button id="resetSettings" class="btn btn-danger full-width">
-                    重置配置
-                </button>
-            </section>
-            
+            <!-- 状态消息 -->
             <div id="statusMessage" class="status-message"></div>
         </main>
     </div>

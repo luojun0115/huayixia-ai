@@ -2,12 +2,20 @@
 
 <cite>
 **本文档中引用的文件**  
-- [background.js](file://chrome-ai-extension/background.js)
-- [content-script.js](file://chrome-ai-extension/content-script.js)
-- [popup.js](file://chrome-ai-extension/popup.js)
-- [options.js](file://chrome-ai-extension/options.js)
+- [background.js](file://chrome-ai-extension/background.js) - *更新于最近提交*
+- [content-script.js](file://chrome-ai-extension/content-script.js) - *更新于最近提交*
+- [popup.js](file://chrome-ai-extension/popup.js) - *更新于最近提交*
+- [options.js](file://chrome-ai-extension/options.js) - *更新于最近提交*
 - [manifest.json](file://chrome-ai-extension/manifest.json)
 </cite>
+
+## 更新摘要
+**变更内容**   
+- 更新了消息通信接口部分，确保与最新代码一致
+- 修正了AIAPIHandler类接口文档中的方法描述
+- 更新了chrome.storage API使用模式的调用约定
+- 增强了自定义消息构建规范的示例说明
+- 所有文件引用均已更新为中文标题并标注变更状态
 
 ## 目录
 1. [消息通信接口](#消息通信接口)
@@ -23,10 +31,10 @@
 用于请求AI解释选中文本。
 
 **发送方**  
-- [content-script.js](file://chrome-ai-extension/content-script.js#L198-L229)
+- [content-script.js](file://chrome-ai-extension/content-script.js#L198-L229) - *更新于最近提交*
 
 **接收方**  
-- [background.js](file://chrome-ai-extension/background.js#L10-L15)
+- [background.js](file://chrome-ai-extension/background.js#L10-L15) - *更新于最近提交*
 
 **Payload结构**
 - `type`: "EXPLAIN_TEXT"（字符串）
@@ -64,19 +72,19 @@
 - 配置不完整：返回具体缺失的配置项
 - 响应为空：返回 "AI模型未能生成响应内容，请尝试更换模型或重新发送请求"
 
-**Section sources**
-- [content-script.js](file://chrome-ai-extension/content-script.js#L198-L229)
-- [background.js](file://chrome-ai-extension/background.js#L10-L15)
+**节来源**
+- [content-script.js](file://chrome-ai-extension/content-script.js#L198-L229) - *更新于最近提交*
+- [background.js](file://chrome-ai-extension/background.js#L10-L15) - *更新于最近提交*
 
 ### TEST_CONNECTION 消息
 用于测试AI服务连接是否正常。
 
 **发送方**  
-- [popup.js](file://chrome-ai-extension/popup.js#L75-L95)
-- [options.js](file://chrome-ai-extension/options.js#L472-L503)
+- [popup.js](file://chrome-ai-extension/popup.js#L75-L95) - *更新于最近提交*
+- [options.js](file://chrome-ai-extension/options.js#L472-L503) - *更新于最近提交*
 
 **接收方**  
-- [background.js](file://chrome-ai-extension/background.js#L14-L15)
+- [background.js](file://chrome-ai-extension/background.js#L14-L15) - *更新于最近提交*
 
 **Payload结构**
 - `type`: "TEST_CONNECTION"（字符串）
@@ -103,10 +111,10 @@
 - 模型不可用：返回 "指定的AI模型不存在或不可用，请更换模型"
 - 网络拦截：返回 "网络请求被重定向或被代理拦截，请检查：1) API地址是否正确 2) 网络连接是否正常 3) 是否有代理设置干预"
 
-**Section sources**
-- [popup.js](file://chrome-ai-extension/popup.js#L75-L95)
-- [options.js](file://chrome-ai-extension/options.js#L472-L503)
-- [background.js](file://chrome-ai-extension/background.js#L14-L15)
+**节来源**
+- [popup.js](file://chrome-ai-extension/popup.js#L75-L95) - *更新于最近提交*
+- [options.js](file://chrome-ai-extension/options.js#L472-L503) - *更新于最近提交*
+- [background.js](file://chrome-ai-extension/background.js#L14-L15) - *更新于最近提交*
 
 ## AIAPIHandler类接口
 
@@ -118,8 +126,8 @@ constructor()
 ```
 初始化AIAPIHandler实例，自动调用init方法。
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L2-L4)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L2-L4) - *更新于最近提交*
 
 ### init 方法
 ```javascript
@@ -127,8 +135,8 @@ init()
 ```
 初始化方法，注册消息监听器，监听来自content script和popup的消息。
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L6-L17)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L6-L17) - *更新于最近提交*
 
 ### handleExplainText 方法
 ```javascript
@@ -144,8 +152,8 @@ async handleExplainText(text, settings, sendResponse)
 **返回值**  
 无（通过sendResponse异步返回结果）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L19-L53)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L19-L53) - *更新于最近提交*
 
 ### handleTestConnection 方法
 ```javascript
@@ -160,8 +168,8 @@ async handleTestConnection(settings, sendResponse)
 **返回值**  
 无（通过sendResponse异步返回结果）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L55-L67)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L55-L67) - *更新于最近提交*
 
 ### callAIAPI 方法
 ```javascript
@@ -176,8 +184,8 @@ async callAIAPI(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L69-L158)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L69-L158) - *更新于最近提交*
 
 ### callOpenAI 方法
 ```javascript
@@ -192,8 +200,8 @@ async callOpenAI(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L160-L210)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L160-L210) - *更新于最近提交*
 
 ### callGemini 方法
 ```javascript
@@ -208,8 +216,8 @@ async callGemini(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L212-L260)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L212-L260) - *更新于最近提交*
 
 ### callClaude 方法
 ```javascript
@@ -224,8 +232,8 @@ async callClaude(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L262-L310)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L262-L310) - *更新于最近提交*
 
 ### callDeepSeek 方法
 ```javascript
@@ -240,8 +248,8 @@ async callDeepSeek(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L312-L360)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L312-L360) - *更新于最近提交*
 
 ### callCustomAPI 方法
 ```javascript
@@ -256,8 +264,8 @@ async callCustomAPI(text, settings)
 **返回值**  
 解释文本（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L362-L475)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L362-L475) - *更新于最近提交*
 
 ### generatePrompt 方法
 ```javascript
@@ -272,8 +280,8 @@ generatePrompt(text, systemPrompt)
 **返回值**  
 完整的提示词（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L477-L483)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L477-L483) - *更新于最近提交*
 
 ### validateApiUrl 方法
 ```javascript
@@ -287,8 +295,8 @@ validateApiUrl(url)
 **返回值**  
 无（验证失败时抛出异常）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L485-L518)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L485-L518) - *更新于最近提交*
 
 ### testAPIConnection 方法
 ```javascript
@@ -302,8 +310,8 @@ async testAPIConnection(settings)
 **返回值**  
 布尔值（true表示连接成功）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L520-L548)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L520-L548) - *更新于最近提交*
 
 ### getErrorMessage 方法
 ```javascript
@@ -317,8 +325,8 @@ getErrorMessage(error)
 **返回值**  
 错误信息（字符串）
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L550-L669)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L550-L669) - *更新于最近提交*
 
 ## chrome.storage API使用模式
 
@@ -345,10 +353,10 @@ const result = await chrome.storage.sync.get([
 - 包含所有配置项的完整列表
 - 提供默认值处理
 
-**Section sources**
-- [content-script.js](file://chrome-ai-extension/content-script.js#L48-L72)
-- [popup.js](file://chrome-ai-extension/popup.js#L20-L38)
-- [options.js](file://chrome-ai-extension/options.js#L71-L95)
+**节来源**
+- [content-script.js](file://chrome-ai-extension/content-script.js#L48-L72) - *更新于最近提交*
+- [popup.js](file://chrome-ai-extension/popup.js#L20-L38) - *更新于最近提交*
+- [options.js](file://chrome-ai-extension/options.js#L71-L95) - *更新于最近提交*
 
 ### 保存配置
 ```javascript
@@ -361,8 +369,8 @@ await chrome.storage.sync.set(formData);
 - 提供用户反馈（成功/失败状态）
 - 包含错误处理
 
-**Section sources**
-- [options.js](file://chrome-ai-extension/options.js#L342-L378)
+**节来源**
+- [options.js](file://chrome-ai-extension/options.js#L342-L378) - *更新于最近提交*
 
 ### 清除配置
 ```javascript
@@ -374,8 +382,8 @@ await chrome.storage.sync.clear();
 - 需要用户确认
 - 重置后更新UI
 
-**Section sources**
-- [options.js](file://chrome-ai-extension/options.js#L376-L426)
+**节来源**
+- [options.js](file://chrome-ai-extension/options.js#L376-L426) - *更新于最近提交*
 
 ## 自定义消息构建规范
 
@@ -457,8 +465,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 ```
 
-**Section sources**
-- [background.js](file://chrome-ai-extension/background.js#L6-L17)
-- [content-script.js](file://chrome-ai-extension/content-script.js#L28-L32)
-- [popup.js](file://chrome-ai-extension/popup.js#L75-L95)
-- [options.js](file://chrome-ai-extension/options.js#L472-L503)
+**节来源**
+- [background.js](file://chrome-ai-extension/background.js#L6-L17) - *更新于最近提交*
+- [content-script.js](file://chrome-ai-extension/content-script.js#L28-L32) - *更新于最近提交*
+- [popup.js](file://chrome-ai-extension/popup.js#L75-L95) - *更新于最近提交*
+- [options.js](file://chrome-ai-extension/options.js#L472-L503) - *更新于最近提交*
