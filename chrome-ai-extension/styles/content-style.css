@@ -1,0 +1,185 @@
+/* Content Script 样式 - 用于网页内的AI图标 */
+.ai-explainer-tooltip {
+    position: absolute;
+    z-index: 999999;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    user-select: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 80px;
+}
+
+.ai-explainer-tooltip:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ai-explainer-tooltip .icon {
+    font-size: 16px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.ai-explainer-tooltip .text {
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.ai-explainer-result {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000000;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90vw;
+    max-height: 80vh;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ai-explainer-result .header {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-explainer-result .header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ai-explainer-result .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.ai-explainer-result .close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ai-explainer-result .content {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.ai-explainer-result .selected-text {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    font-style: italic;
+    color: #4a5568;
+}
+
+.ai-explainer-result .explanation {
+    line-height: 1.6;
+    color: #333;
+    font-size: 14px;
+}
+
+.ai-explainer-result .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #667eea;
+}
+
+.ai-explainer-result .loading .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e2e8f0;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 12px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.ai-explainer-result .actions {
+    padding: 16px 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.ai-explainer-result .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ai-explainer-result .btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.ai-explainer-result .btn-primary:hover {
+    background: #5a67d8;
+}
+
+.ai-explainer-result .btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.ai-explainer-result .btn-secondary:hover {
+    background: #cbd5e0;
+}
+
+/* 遮罩层 */
+.ai-explainer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999999;
+    backdrop-filter: blur(3px);
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .ai-explainer-result {
+        width: 95vw;
+        max-width: none;
+    }
+    
+    .ai-explainer-result .content {
+        max-height: 50vh;
+    }
+}

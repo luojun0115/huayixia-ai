@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Explainer</title>
+    <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <img src="icons/icon-32.png" alt="AI Icon" class="header-icon">
+            <h1>AI文本解释器</h1>
+        </header>
+        
+        <main class="popup-content">
+            <div class="status-section">
+                <div class="status-item">
+                    <span class="status-label">当前模型：</span>
+                    <span id="currentModel" class="status-value">未配置</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">API状态：</span>
+                    <span id="apiStatus" class="status-value">未连接</span>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <button id="openOptions" class="btn btn-primary">
+                    <span class="btn-icon">⚙️</span>
+                    打开设置
+                </button>
+                
+                <button id="testConnection" class="btn btn-secondary">
+                    <span class="btn-icon">🔗</span>
+                    测试连接
+                </button>
+            </div>
+            
+            <div class="usage-tip">
+                <p><strong>使用说明：</strong></p>
+                <p>1. 在任意网页上选中文本</p>
+                <p>2. 点击弹出的AI图标</p>
+                <p>3. 查看AI智能解释</p>
+            </div>
+        </main>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
