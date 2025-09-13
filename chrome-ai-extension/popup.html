@@ -8,42 +8,66 @@
 </head>
 <body>
     <div class="popup-container">
-        <header class="popup-header">
-            <img src="icons/icon-32.png" alt="AI Icon" class="header-icon">
-            <h1>AI文本解释器</h1>
-        </header>
+        <!-- 渐变背景 -->
+        <div class="gradient-background"></div>
         
-        <main class="popup-content">
-            <div class="status-section">
+        <!-- 主要内容 -->
+        <div class="main-content">
+            <!-- 顶部装饰 -->
+            <div class="top-decoration">
+                <div class="sparkle">✨</div>
+                <div class="title-pill">划一下就知道</div>
+            </div>
+            
+            <!-- 主标题区域 -->
+            <div class="hero-section">
+                <div class="brand-icon">📱</div>
+                <h1 class="main-title">AI智能解释</h1>
+                <p class="subtitle">选中文本，一键解释</p>
+            </div>
+            
+            <!-- 状态卡片 -->
+            <div class="status-card">
                 <div class="status-item">
-                    <span class="status-label">当前模型：</span>
+                    <span class="status-label">当前模型</span>
                     <span id="currentModel" class="status-value">未配置</span>
                 </div>
                 <div class="status-item">
-                    <span class="status-label">API状态：</span>
+                    <span class="status-label">连接状态</span>
                     <span id="apiStatus" class="status-value">未连接</span>
                 </div>
             </div>
             
-            <div class="action-section">
-                <button id="openOptions" class="btn btn-primary">
-                    <span class="btn-icon">⚙️</span>
-                    打开设置
-                </button>
-                
-                <button id="testConnection" class="btn btn-secondary">
+            <!-- 操作按钮 -->
+            <div class="action-buttons">
+                <button id="testConnection" class="btn btn-primary">
                     <span class="btn-icon">🔗</span>
                     测试连接
                 </button>
+                <button id="openOptions" class="btn btn-secondary">
+                    <span class="btn-icon">⚙️</span>
+                    打开设置
+                </button>
             </div>
             
-            <div class="usage-tip">
-                <p><strong>使用说明：</strong></p>
-                <p>1. 在任意网页上选中文本</p>
-                <p>2. 点击弹出的AI图标</p>
-                <p>3. 查看AI智能解释</p>
+            <!-- 快速操作 -->
+            <div class="quick-actions">
+                <div class="quick-action-item">
+                    <span class="sparkle-small">✨</span>
+                    <span>快速开始</span>
+                    <span class="arrow">←点我</span>
+                </div>
             </div>
-        </main>
+            
+            <!-- 底部状态 -->
+            <div class="bottom-status">
+                <div class="auto-detect">
+                    <span class="detect-text">自动检测</span>
+                    <div class="dropdown-icon">▼</div>
+                </div>
+                <div class="info-text">智能助手</div>
+            </div>
+        </div>
     </div>
     
     <script src="popup.js"></script>
