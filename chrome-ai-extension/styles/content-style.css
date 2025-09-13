@@ -4,32 +4,32 @@
     z-index: 999999;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: none;
-    border-radius: 20px;
-    padding: 8px 12px;
+    border-radius: 10px;
+    padding: 4px 6px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     transition: all 0.2s ease;
     user-select: none;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-width: 80px;
+    gap: 3px;
+    min-width: 40px;
 }
 
 .ai-explainer-tooltip:hover {
-    transform: translateY(-2px) scale(1.05);
+    transform: translateY(-2px) scale(0.5);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .ai-explainer-tooltip .icon {
-    font-size: 16px;
+    font-size: 8px;
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
 .ai-explainer-tooltip .text {
     color: white;
-    font-size: 12px;
+    font-size: 6px;
     font-weight: 600;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
